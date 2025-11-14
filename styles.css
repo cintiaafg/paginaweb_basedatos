@@ -1,0 +1,85 @@
+:root{
+  --bg:#f7f8fb;
+  --card:#fff;
+  --accent:#2b7cff;
+  --danger:#d9534f;
+  --muted:#666;
+  --radius:8px;
+  --pad:14px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:#111;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+header{
+  background:linear-gradient(90deg,var(--accent),#5aa3ff);
+  color:white;
+  padding:20px;
+}
+header h1{margin:0 0 6px 0}
+main{flex:1; padding:20px; max-width:1100px; margin:0 auto; width:100%;}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.search-group{
+  background:var(--card);
+  padding:12px;
+  border-radius:var(--radius);
+  box-shadow:0 1px 3px rgba(0,0,0,0.06);
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+.search-group input{
+  padding:8px 10px;
+  border-radius:6px;
+  border:1px solid #ddd;
+  min-width:240px;
+}
+.search-group button{
+  padding:8px 12px;
+  border:0;
+  background:var(--accent);
+  color:white;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.form-section{
+  background:var(--card);
+  padding:16px;
+  border-radius:var(--radius);
+  box-shadow:0 1px 4px rgba(0,0,0,0.05);
+  margin-bottom:16px;
+}
+.form-section form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:start}
+.form-section label{display:flex;flex-direction:column;font-size:14px;color:var(--muted)}
+.form-section input, .form-section textarea{
+  padding:8px;border-radius:6px;border:1px solid #ddd;margin-top:6px;
+  font-size:14px;
+}
+.form-section textarea{resize:vertical;min-height:64px}
+.form-actions{grid-column:1/-1;display:flex;gap:8px}
+.form-actions button{
+  padding:10px 14px;border-radius:6px;border:0;background:var(--accent);color:white;cursor:pointer;
+}
+.form-actions button.hidden{display:none}
+.table-section{background:var(--card);padding:12px;border-radius:var(--radius);box-shadow:0 1px 4px rgba(0,0,0,0.05)}
+table{width:100%;border-collapse:collapse}
+th, td{padding:10px;text-align:left;border-bottom:1px solid #f0f0f0}
+.actions button{
+  margin-right:6px;padding:6px 8px;border-radius:6px;border:0;cursor:pointer;font-size:13px;
+}
+.actions button.edit{background:#4caf50;color:white}
+.actions button.delete{background:var(--danger);color:white}
+.hidden{display:none}
+.single-result{background:var(--card);padding:12px;border-radius:8px;margin-top:12px}
+@media (max-width:700px){
+  .controls{flex-direction:column}
+  .form-section form{grid-template-columns:1fr}
+}
